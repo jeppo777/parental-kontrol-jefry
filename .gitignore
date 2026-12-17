@@ -1,0 +1,34 @@
+# Gradle
+.gradle/
+build/
+**/build/
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+.cxx/
+captures/
+.externalNativeBuild/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keystore / signing (jangan commit)
+*.jks
+*.keystore
+key.properties
+
+# Firebase/HMS local secrets (jangan commit ke GitHub)
+# Gunakan secret GitHub Actions (GOOGLE_SERVICES_JSON_BASE64) atau firebase_config.xml
+app/google-services.json
+app/agconnect-services.json
+
+# Config dashboard lokal (berisi key project). Untuk publik, lebih aman jangan commit.
+dashboard-web/firebase-config.js
+
+# Logs
+*.log
