@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Orang Tua - Parental Control</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Dashboard Orang Tua</h1>
+        <p class="subtitle">Kontrol parental control MatePad (Firebase)</p>
+      </div>
+      <div class="header-actions">
+        <span id="authStatus" class="pill pill-muted">Belum login</span>
+        <button id="btnLogout" class="btn btn-secondary small hidden">Logout</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Auth card -->
+      <section class="card" id="authCard">
+        <h2>Login Orang Tua</h2>
+        <p class="muted">Gunakan Email/Password Firebase Auth. Bisa diakses dari web atau browser HP Android.</p>
+        <label class="label" for="emailInput">Email</label>
+        <input id="emailInput" class="input" type="email" placeholder="orangtua@email.com" autocomplete="username" />
+
+        <label class="label" for="passwordInput">Password</label>
+        <input id="passwordInput" class="input" type="password" placeholder="Password" autocomplete="current-password" />
+
+        <div class="row">
+          <button id="btnLogin" class="btn">Login</button>
+          <button id="btnRegister" class="btn btn-secondary">Daftar</button>
+        </div>
+        <p id="authMessage" class="message"></p>
+      </section>
+
+      <!-- Device card -->
+      <section class="card">
+        <h2>Perangkat Anak (MatePad)</h2>
+        <p class="muted">Masukkan <strong>Device ID</strong> yang sama dengan yang diatur di aplikasi MatePad.</p>
+        <label class="label" for="deviceIdInput">Device ID</label>
+        <div class="row">
+          <input id="deviceIdInput" class="input" type="text" placeholder="contoh: matepad-anak-01" />
+          <button id="btnLoadDevice" class="btn">Hubungkan</button>
+        </div>
+        <div class="status-grid">
+          <div class="status-item">
+            <span class="status-label">Status koneksi</span>
+            <span id="deviceConnection" class="status-value">-</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Terakhir terlihat</span>
+            <span id="lastSeen" class="status-value">-</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Layanan di perangkat</span>
+            <span id="serviceState" class="status-value">-</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Nama perangkat</span>
+            <span id="deviceName" class="status-value">-</span>
+          </div>
+        </div>
+        <p id="deviceMessage" class="message"></p>
+      </section>
+
+      <!-- Rules card -->
+      <section class="card card-wide">
+        <div class="card-header-row">
+          <div>
+            <h2>Aturan Blokir Aplikasi</h2>
+            <p class="muted">Masukkan package name Android, satu per baris atau pisahkan dengan koma. Contoh: <code>com.zhiliaoapp.musically</code></p>
+          </div>
+          <div class="row wrap">
+            <button id="btnSaveRules" class="btn">Simpan &amp; Kirim Aturan</button>
+          </div>
+        </div>
+
+        <label class="label" for="blockedPackagesInput">Daftar package diblokir</label>
+        <textarea id="blockedPackagesInput" class="input textarea" rows="7" placeholder="com.zhiliaoapp.musically&#10;com.ss.android.ugc.trill&#10;com.android.chrome"></textarea>
+
+        <div class="row wrap mt">
+          <label class="toggle">
+            <input id="serviceEnabledInput" type="checkbox" checked />
+            <span>Layanan parental control aktif (remote)</span>
+          </label>
+        </div>
+
+        <div class="row wrap mt">
+          <button id="btnBlockAllBrowsers" class="btn btn-secondary small">Contoh: tambah browser umum</button>
+          <button id="btnClearRules" class="btn btn-danger small">Kosongkan daftar</button>
+        </div>
+        <p id="rulesMessage" class="message"></p>
+      </section>
+
+      <!-- Web filter card -->
+      <section class="card">
+        <h2>Web Filter (Domain)</h2>
+        <p class="muted">Blokir domain via VPN DNS di perangkat anak (MVP). Satu domain per baris. Contoh: <code>youtube.com</code></p>
+
+        <label class="toggle mt">
+          <input id="webFilterEnabledInput" type="checkbox" />
+          <span>Aktifkan web filter</span>
+        </label>
+
+        <label class="label" for="blockedDomainsInput">Domain diblokir</label>
+        <textarea id="blockedDomainsInput" class="input textarea" rows="7" placeholder="youtube.com&#10;tiktok.com&#10;facebook.com"></textarea>
+
+        <div class="row wrap mt">
+          <button id="btnAddCommonDomains" class="btn btn-secondary small">Contoh: domain umum</button>
+          <button id="btnSaveWebFilter" class="btn">Simpan Web Filter</button>
+        </div>
+        <p id="webFilterMessage" class="message"></p>
+      </section>
+
+      <!-- Location card -->
+      <section class="card">
+        <h2>Lokasi Perangkat</h2>
+        <p class="muted">Minta perangkat anak mengirim lokasi terakhir ke Firebase (butuh izin lokasi di MatePad).</p>
+
+        <label class="toggle mt">
+          <input id="locationEnabledInput" type="checkbox" />
+          <span>Aktifkan pelaporan lokasi</span>
+        </label>
+
+        <div class="status-grid">
+          <div class="status-item">
+            <span class="status-label">Lokasi terakhir</span>
+            <span id="lastLocationText" class="status-value">-</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Waktu lokasi</span>
+            <span id="lastLocationAt" class="status-value">-</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Akurasi</span>
+            <span id="lastLocationAccuracy" class="status-value">-</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Peta</span>
+            <span id="lastLocationMap" class="status-value">-</span>
+          </div>
+        </div>
+
+        <div class="row wrap mt">
+          <button id="btnSaveLocationRule" class="btn">Simpan Pengaturan Lokasi</button>
+          <button id="btnOpenMap" class="btn btn-secondary" disabled>Buka di Maps</button>
+        </div>
+        <p id="locationMessage" class="message"></p>
+      </section>
+
+      <!-- Activity / notes -->
+      <section class="card card-wide">
+        <h2>Status &amp; Log Perangkat</h2>
+        <p class="muted">Data ini dikirim oleh aplikasi di MatePad (jika sudah terhubung Firebase).</p>
+        <div class="status-grid">
+          <div class="status-item">
+            <span class="status-label">Aplikasi terakhir diblokir</span>
+            <span id="lastBlockedApp" class="status-value">-</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Waktu blokir terakhir</span>
+            <span id="lastBlockedAt" class="status-value">-</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Jumlah paket diblokir</span>
+            <span id="blockedCount" class="status-value">0</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Versi app perangkat</span>
+            <span id="appVersion" class="status-value">-</span>
+          </div>
+        </div>
+        <div class="log-box">
+          <div class="log-header">
+            <span>Event terbaru</span>
+            <button id="btnRefresh" class="btn btn-secondary small">Refresh</button>
+          </div>
+          <pre id="eventLog" class="log">Belum ada data.</pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Catatan: Dashboard ini adalah file statis (HTML/JS). Bisa dibuka dari browser desktop atau HP Android. Untuk kontrol jarak jauh nyata, aplikasi di MatePad harus memakai konfigurasi Firebase project yang sama.</p>
+    </footer>
+  </div>
+
+  <!-- Firebase SDK (compat for simplicity in static file) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+
+  <!-- Copy firebase-config.example.js to firebase-config.js and fill your config -->
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

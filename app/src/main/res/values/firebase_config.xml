@@ -1,0 +1,14 @@
+<resources>
+    <!--
+      Konfigurasi Firebase untuk REMOTE CONTROL (sinkron aturan via Firebase Realtime Database).
+      Isi nilai ini sesuai Firebase project Anda, atau gunakan google-services.json (disarankan).
+
+      Catatan:
+      - database_url contoh: https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com
+      - Biarkan kosong jika belum ingin aktifkan remote control.
+    -->
+    <string name="firebase_database_url">https://parental-kontrol-329c9-default-rtdb.asia-southeast1.firebasedatabase.app</string>
+    <string name="firebase_api_key">AIzaSyCvFR2NxBgP_CEMzEaDlDApZHdQA3hgPpY</string>
+    <string name="firebase_app_id">1:984583777858:android:e41b6b7fdf5e27d2b947db</string>
+    <string name="firebase_project_id">parental-kontrol-329c9</string>
+</resources>

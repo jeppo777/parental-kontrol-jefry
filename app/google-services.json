@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "984583777858",
+    "firebase_url": "https://parental-kontrol-329c9-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "parental-kontrol-329c9",
+    "storage_bucket": "parental-kontrol-329c9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:984583777858:android:e41b6b7fdf5e27d2b947db",
+        "android_client_info": {
+          "package_name": "com.example.parentalcontrol"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCvFR2NxBgP_CEMzEaDlDApZHdQA3hgPpY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Parental Control</string>
+    <string name="accessibility_service_label">Parental Control App Blocker</string>
+    <string name="accessibility_service_description">Digunakan untuk mendeteksi aplikasi yang dibuka agar bisa diblokir sesuai aturan orang tua.</string>
+    <string name="notification_channel_name">Pemantauan Parental Control</string>
+    <string name="notification_channel_desc">Menjaga layanan pemantauan tetap aktif</string>
+    <string name="monitoring_active">Pemantauan aktif</string>
+    <string name="monitoring_desc">Layanan parental control sedang berjalan</string>
+    <string name="blocked_message">Aplikasi ini dibatasi oleh orang tua.</string>
+</resources>
